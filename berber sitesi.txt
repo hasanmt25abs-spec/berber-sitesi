@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Herrenfriseur | Barbershop</title>
+    <style>
+        /* TEMEL AYARLAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #111;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .gold-text {
+            color: #d4af37; /* Lüks Altın Sarısı */
+        }
+
+        /* ÜST MENÜ (NAVBAR) */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #d4af37;
+        }
+
+        nav h2 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #d4af37;
+        }
+
+        /* GİRİŞ EKRANI (HERO) - EKRANI KAPLAR */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #home h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        #home p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            color: #ccc;
+        }
+
+        .btn-gold {
+            background-color: #d4af37;
+            color: #000;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.4s;
+            text-transform: uppercase;
+        }
+
+        .btn-gold:hover {
+            background-color: #fff;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        /* BÖLÜM BOŞLUKLARI (Sayfayı uzun göstermek için bol padding) */
+        section {
+            padding: 120px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: #d4af37;
+            display: block;
+            margin: 20px auto 0;
+        }
+
+        /* HAKKIMIZDA */
+        #about p {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: #aaa;
+            line-height: 2;
+        }
+
+        /* FİYAT LİSTESİ */
+        .price-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .price-item:hover {
+            border-bottom: 1px dashed #d4af37;
+        }
+
+        .price-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .price-desc {
+            font-size: 0.9rem;
+            color: #888;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .price-value {
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        /* EKSTRA UZUNLUK İÇİN GALERİ ALANI */
+        #gallery {
+            background-color: #0a0a0a;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .gallery-item {
+            height: 300px;
+            background-color: #222;
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* MÜŞTERİ YORUMLARI */
+        .reviews {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .review-box {
+            background: #1a1a1a;
+            padding: 40px;
+            border-left: 4px solid #d4af37;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .review-author {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        /* İLETİŞİM BÖLÜMÜ */
+        #contact {
+            background: #111;
+            text-align: center;
+            padding-bottom: 150px;
+        }
+
+        .contact-info {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #aaa;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25D366; /* WhatsApp Yeşili */
+            color: white;
+            padding: 20px 50px;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 40px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: scale(1.05);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2><span class="gold-text">BARBER</span>SHOP</h2>
+        <ul>
+            <li><a href="#home">STARTSEITE</a></li>
+            <li><a href="#about">ÜBER UNS</a></li>
+            <li><a href="#prices">PREISE</a></li>
+            <li><a href="#contact">KONTAKT</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <h1>Ihr Premium <span class="gold-text">Herrenfriseur</span></h1>
+        <p>Meisterhafter Schnitt, klassischer Stil und eine Atmosphäre, in der Männer unter sich sind. Erleben Sie die beste Rasur in Österreich.</p>
+        <a href="#contact" class="btn-gold">Termin Vereinbaren</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Über Uns</h2>
+        <p>Wir sind mehr als nur ein Friseursalon. Wir sind ein Ort, an dem Tradition auf moderne Stylings trifft. Mit jahrelanger Erfahrung, scharfen Klingen und einem Auge fürs Detail garantieren wir Ihnen einen Look, der perfekt zu Ihnen passt.</p>
+        <p>Lehnen Sie sich zurück, genießen Sie einen Kaffee und überlassen Sie uns die Arbeit. Ihr Haar und Ihr Bart sind bei uns in den besten Händen.</p>
+    </section>
+
+    <section id="prices">
+        <h2 class="section-title">Unsere <span class="gold-text">Preise</span></h2>
+        
+        <div class="price-list">
+            <div>
+                <div class="price-item">
+                    <div>
+                        <span class="price-name">Klassischer Haarschnitt</span>
+                        <span class="price-desc">Inklusive Waschen, Schneiden & Stylen</span>
+                    </div>
+                    <span class="price-value">35€</span>
+                </div>
+                <div class="price-item">
+                    <div>
+                        <span class="price-name">Maschinenschnitt</span>
+                        <span class="price-desc">Schnell und präzise (eine Länge)</span>
+                    </div>
+                    <span class="price-value">22€</span>
+                </div>
+                <div class="price-item">
+                    <div>
+                        <span class="price-name">Kinderhaarschnitt</span>
+                        <span class="price-desc">Für unsere jungen Gentlemen (bis 12 Jahre)</span>
+                    </div>
+                    <span class="price-value">20€</span>
+                </div>
+                <div class="price-item">
+                    <div>
+                        <span class="price-name">Seniorenhaarschnitt</span>
+                        <span class="price-desc">Spezialpreis am Dienstag & Mittwoch</span>
+                    </div>
+                    <span class="price-value">25€</span>
+                </div>
+            </div>
+
+            <div>
+                <div class="price-item">
+                    <div>
+                        <span class="price-name">Klassische Rasur</span>
+                        <span class="price-desc">Mit heißem Handtuch & Rasiermesser</span>
+                    </div>
+                    <span class="price-value">28€</span>
+                </div>
+                <div class="price-item">
+                    <div>
+                        <span class="price-name">Bartpflege & Konturen</span>
+                        <span class="price-desc">Stutzen, in Form bringen & Pflegeöl</span>
+                    </div>
+                    <span class="price-value">20€</span>
+                </div>
+                <div class="price-item">
+                    <div>
+                        <span class="price-name">Das "Premium" Paket</span>
+                        <span class="price-desc">Haarschnitt + Bartpflege + Kopfmassage</span>
+                    </div>
+                    <span class="price-value">65€</span>
+                </div>
+                <div class="price-item">
+                    <div>
+                        <span class="price-name">Gesichtspflege für Männer</span>
+                        <span class="price-desc">Peeling, Maske und Feuchtigkeitspflege</span>
+                    </div>
+                    <span class="price-value">30€</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">Unser <span class="gold-text">Handwerk</span></h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=600&q=80')"></div>
+            <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1532710093739-9470ac1bf041?auto=format&fit=crop&w=600&q=80')"></div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <h2 class="section-title">Kunden<span class="gold-text">stimmen</span></h2>
+        <div class="reviews">
+            <div class="review-box">
+                <p class="review-text">"Bester Friseur in der Stadt! Nimmt sich Zeit für seine Kunden und das Ergebnis ist immer perfekt. Sehr empfehlenswert."</p>
+                <p class="review-author">- Lukas M.</p>
+            </div>
+            <div class="review-box">
+                <p class="review-text">"Tolle Atmosphäre und professionelles Team. Die Rasur mit dem heißen Handtuch ist ein Erlebnis für sich!"</p>
+                <p class="review-author">- Maximilian S.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Kontakt & <span class="gold-text">Termine</span></h2>
+        <p class="contact-info">📍 Musterstraße 123, 1010 Wien, Österreich</p>
+        <p class="contact-info">📞 +43 123 456 789</p>
+        <p class="contact-info">🕒 Mo - Sa: 09:00 - 19:00 Uhr</p>
+        
+        <br>
+        <p style="color: #fff; font-size: 1.2rem;">Klicken Sie unten, um sofort einen Termin über WhatsApp zu buchen:</p>
+        
+        <a href="https://wa.me/43123456789?text=Hallo!%20Ich%20möchte%20einen%20Termin%20vereinbaren." target="_blank" class="whatsapp-btn">
+            📱 Termin via WhatsApp
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Premium Herrenfriseur. Alle Rechte vorbehalten. | Design by Hasan Habbuş ve Ortakları</p>
+    </footer>
+
+</body>
+</html>
